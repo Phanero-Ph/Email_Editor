@@ -1,0 +1,110 @@
+.email-canvas-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  background-attachment: fixed;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 40px 20px;
+  position: relative;
+  -webkit-overflow-scrolling: touch;
+}
+
+.email-canvas-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(120, 119, 198, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.email-canvas {
+  width: 100%;
+  max-width: 600px;
+  min-height: 500px;
+  background-color: #ffffff; /* Default, will be overridden by inline style */
+  border: 1px solid #e8e8e8;
+  border-radius: 12px;
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.1),
+    0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: background-color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: visible;
+  margin-bottom: 40px;
+}
+
+.email-canvas::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+  z-index: 1;
+}
+
+.email-canvas.drag-over {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+  box-shadow: 
+    0 15px 50px rgba(102, 126, 234, 0.2),
+    0 5px 15px rgba(0, 0, 0, 0.1);
+  transform: scale(1.01);
+}
+
+.canvas-content {
+  min-height: 100%;
+  padding: 20px;
+  padding-bottom: 40px;
+}
+
+.empty-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  padding: 60px 40px;
+  text-align: center;
+}
+
+.empty-canvas::before {
+  content: '📧';
+  font-size: 64px;
+  margin-bottom: 24px;
+  opacity: 0.3;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.empty-canvas p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.empty-canvas p::after {
+  content: ' 👈';
+  font-size: 20px;
+  opacity: 0.6;
+}
+

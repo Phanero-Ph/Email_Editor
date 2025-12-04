@@ -1,0 +1,32 @@
+.block-wrapper {
+  width: 100%;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.block-wrapper img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  display: block;
+}
+
+.block-wrapper a {
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.block-wrapper a:hover {
+  opacity: 0.9;
+}
+
+.block-wrapper hr {
+  border: none;
+  margin: 0;
+}
+
+/* Smooth transitions for all block content */
+.block-wrapper > * {
+  transition: all 0.2s ease;
+}
+

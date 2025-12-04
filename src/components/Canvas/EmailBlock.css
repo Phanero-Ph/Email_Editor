@@ -1,0 +1,117 @@
+.email-block {
+  position: relative;
+  cursor: move;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 2px solid transparent;
+  border-radius: 8px;
+  margin: 8px 0;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.email-block::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #e5e7eb, transparent);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.email-block:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-1px);
+}
+
+.email-block:hover::before {
+  opacity: 1;
+}
+
+.email-block.selected {
+  border-color: #667eea;
+  box-shadow: 
+    0 0 0 3px rgba(102, 126, 234, 0.1),
+    0 4px 16px rgba(102, 126, 234, 0.15);
+  background-color: #fafbff;
+}
+
+.email-block.selected::before {
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  opacity: 1;
+}
+
+.email-block.dragging {
+  opacity: 0.4;
+  transform: scale(0.98);
+}
+
+.email-block.drag-over {
+  border-top: 4px solid #667eea;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+
+.block-toolbar {
+  position: absolute;
+  top: -40px;
+  right: 0;
+  display: flex;
+  gap: 6px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px 8px 0 0;
+  padding: 6px 8px;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.email-block.selected .block-toolbar {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toolbar-btn {
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(10px);
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  min-width: 32px;
+  min-height: 32px;
+}
+
+.toolbar-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.toolbar-btn.delete:hover {
+  background: #ef4444;
+  transform: scale(1.1);
+}
+
+.block-content {
+  width: 100%;
+  position: relative;
+}
+
+.nested-block {
+  margin: 4px 0;
+}
+
+.nested-block .block-toolbar {
+  top: -36px;
+}
+
